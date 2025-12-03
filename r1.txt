@@ -1,0 +1,580 @@
+<configuration-text>
+## Last changed: 2025-12-03 12:23:05 PST
+version 23.4R2.9;
+groups {
+    member0 {
+        system {
+            host-name r1;
+            backup-router 10.52.127.254;
+        }
+        interfaces {
+            fxp0 {
+                unit 0 {
+                    family inet {
+                        address 10.52.115.43/19;
+                    }
+                }
+            }
+        }
+    }
+    global {
+        system {
+            root-authentication {
+                encrypted-password "$1$ZUlES4dp$OUwWo1g7cLoV/aMWpHUnC/";
+            }
+            login {
+                class wheel {
+                    permissions snmp;
+                }
+                user regress {
+                    uid 928;
+                    class superuser;
+                    shell csh;
+                    authentication {
+                        encrypted-password "$1$kPU..$w.4FGRAGanJ8U4Yq6sbj7.";
+                    }
+                }
+                user remote {
+                    uid 2000;
+                    class super-user;
+                }
+            }
+            services {
+                netconf {
+                    ssh;
+                }
+                ssh {
+                    root-login allow;
+                }
+                finger;
+                ftp;
+                rlogin;
+                telnet;
+                xnm-clear-text;
+            }
+            domain-name englab.juniper.net;
+            domain-search [ englab.juniper.net juniper.net jnpr.net ];
+            time-zone America/Los_Angeles;
+            debugger-on-break;
+            dump-on-panic;
+            authentication-order [ password radius ];
+            name-server {
+                10.49.32.95;
+                10.49.32.97;
+            }
+            radius-server {
+                10.48.144.16 secret "$9$TQ/t1IcSrKAt0IRheK8X7VYgaZDm5zNdiqmTn6";
+                10.48.144.17 secret "$9$GqUqf3nCApOPfQn690ORhSeWL7-boZDylsgoGHk";
+            }
+            syslog {
+                host log {
+                    kernel info;
+                    any notice;
+                    pfe info;
+                    interactive-commands any;
+                }
+                file messages {
+                    kernel info;
+                    any notice;
+                    authorization info;
+                    pfe info;
+                    archive world-readable;
+                }
+                file security {
+                    interactive-commands any;
+                    archive world-readable;
+                }
+            }
+            processes {
+                routing enable;
+                ntp enable;
+                management enable;
+                watchdog enable;
+                snmp enable;
+                inet-process enable;
+                mib-process enable;
+            }
+            ntp {
+                boot-server 66.129.255.75;
+                server 66.129.255.75;
+                server 172.29.131.60;
+                server 172.29.135.60;
+            }
+        }
+        chassis {
+            dump-on-panic;
+        }
+        snmp {
+            location "Systest lab";
+            contact "Jay Lloyd";
+            interface fxp0.0;
+            community public {
+                authorization read-only;
+            }
+            community private {
+                authorization read-write;
+            }
+        }
+        routing-options {
+            static {
+                /* corperate and alpha net */
+                route 172.16.0.0/12 {
+                    next-hop 10.52.127.254;
+                    retain;
+                    no-readvertise;
+                }
+                /* eng lab nets */
+                route 192.168.0.0/16 {
+                    next-hop 10.52.127.254;
+                    retain;
+                    no-readvertise;
+                }
+                /* IT Networks */
+                route 10.0.0.0/8 {
+                    next-hop 10.52.127.254;
+                    retain;
+                    no-readvertise;
+                }
+                /* Sacramento */
+                route 66.129.0.0/16 {
+                    next-hop 10.52.127.254;
+                    retain;
+                    no-readvertise;
+                }
+            }
+        }
+    }
+}
+apply-groups [ global member0 ];
+system {
+    ports {
+        console log-out-on-disconnect;
+    }
+}
+chassis {
+    fpc 0 {
+        pic 0 {
+            traffic-manager {
+                mode ingress-and-egress;
+            }
+        }
+        flexible-queuing-mode;
+    }
+    network-services enhanced-ip;
+}
+services {
+    rpm {
+        twamp {
+            server {
+                authentication-mode none;
+                light;
+            }
+        }
+    }
+}
+interfaces {
+    ge-0/0/0 {
+        unit 0 {
+            family inet {
+                address 192.168.12.0/31;
+            }
+            family iso;
+            family mpls {
+                maximum-labels 16;
+            }
+        }
+    }
+    ge-0/0/1 {
+        unit 0 {
+            family inet {
+                address 192.168.13.0/31;
+            }
+            family iso;
+            family mpls {
+                maximum-labels 16;
+                filter {
+                    output counter;
+                }
+            }
+        }
+    }
+    ge-0/0/2 {
+        unit 0 {
+            family inet {
+                address 192.168.14.0/31;
+            }
+            family iso;
+            family mpls {
+                maximum-labels 16;
+                filter {
+                    output counter;
+                }
+            }
+        }
+    }
+    ge-0/0/4 {
+        unit 0 {
+            family inet {
+                address 192.168.100.101/24;
+            }
+        }
+    }
+    ge-0/0/5 {
+        flexible-vlan-tagging;
+        encapsulation flexible-ethernet-services;
+        unit 100 {
+            vlan-id 100;
+            family inet {
+                address 100.64.1.1/31;
+            }
+        }
+        unit 200 {
+            vlan-id 200;
+            family inet {
+                address 100.64.2.1/31;
+            }
+        }
+    }
+    ge-0/0/6 {
+        flexible-vlan-tagging;
+        encapsulation flexible-ethernet-services;
+        unit 300 {
+            vlan-id 300;
+            family inet {
+                address 100.64.3.1/31;
+            }
+        }
+    }
+    lo0 {
+        unit 0 {
+            family inet {
+                address 1.1.1.1/32;
+            }
+            family iso {
+                address 49.0001.0001.0001.0001.00;
+            }
+        }
+    }
+}
+policy-options {
+    prefix-list make-cbf {
+        99.86.129.0/24;
+    }
+    prefix-list subs {
+        5.1.1.0/24;
+        5.2.2.0/24;
+        5.3.3.0/24;
+    }
+    policy-statement cbf_pol {
+        term ok {
+            from community cbf;
+            then cos-next-hop-map cbf_map;
+        }
+    }
+    policy-statement exp-anycast-sr {
+        term nodesid {
+            from {
+                route-filter 1.1.1.1/32 exact;
+            }
+            then {
+                prefix-segment {
+                    algorithm 128 index 111 node-segment;
+                    index 101;
+                    node-segment;
+                }
+                accept;
+            }
+        }
+    }
+    policy-statement exp-bgp {
+        term subs {
+            from {
+                prefix-list-filter subs exact;
+            }
+            then {
+                community add algo-delay;
+                next-hop self;
+                accept;
+            }
+        }
+        then reject;
+    }
+    policy-statement imp-bgp {
+        term make-cbf {
+            from {
+                prefix-list-filter make-cbf exact;
+            }
+            then {
+                community add cbf;
+                accept;
+            }
+        }
+    }
+    policy-statement lb {
+        then {
+            load-balance per-packet;
+        }
+    }
+    policy-statement lospf-to-anyclass {
+        term ok {
+            from protocol l-ospf;
+            then {
+                preference 9;
+                accept;
+            }
+        }
+        then reject;
+    }
+    community algo-delay members color:0:128;
+    community cbf members color:0:1000;
+}
+class-of-service {
+    forwarding-classes {
+        class DELAY queue-num 4;
+    }
+    interfaces {
+        ge-0/0/1 {
+            scheduler-map SM-up;
+        }
+        ge-0/0/2 {
+            scheduler-map SM-up;
+        }
+        ge-0/0/5 {
+            unit 100 {
+                forwarding-class DELAY;
+            }
+        }
+    }
+    scheduler-maps {
+        SM-up {
+            forwarding-class DELAY scheduler DELAY-sch;
+            forwarding-class assured-forwarding scheduler assured-forwarding-sch;
+            forwarding-class best-effort scheduler best-effort-sch;
+            forwarding-class expedited-forwarding scheduler expedited-forwarding-sch;
+            forwarding-class network-control scheduler network-control-sch;
+        }
+    }
+    schedulers {
+        DELAY-sch {
+            transmit-rate {
+                percent 20;
+                rate-limit;
+            }
+            buffer-size percent 20;
+            priority high;
+        }
+        assured-forwarding-sch {
+            transmit-rate {
+                percent 20;
+                rate-limit;
+            }
+            buffer-size percent 20;
+            priority high;
+        }
+        best-effort-sch {
+            transmit-rate percent 18;
+            buffer-size percent 18;
+            priority high;
+        }
+        expedited-forwarding-sch {
+            transmit-rate percent 40;
+            buffer-size percent 40;
+            priority high;
+        }
+        network-control-sch {
+            transmit-rate percent 2;
+            buffer-size percent 2;
+            priority high;
+        }
+    }
+    forwarding-policy {
+        next-hop-map cbf_map {
+            forwarding-class DELAY {
+                transport-class {
+                    color 128;
+                }
+            }
+            forwarding-class-default {
+                transport-class {
+                    color 0;
+                }
+            }
+        }
+    }
+}
+firewall {
+    family mpls {
+        filter counter {
+            interface-specific;
+            term BE {
+                from {
+                    forwarding-class best-effort;
+                }
+                then {
+                    count BE;
+                    accept;
+                }
+            }
+            term EF {
+                from {
+                    forwarding-class expedited-forwarding;
+                }
+                then {
+                    count EF;
+                    accept;
+                }
+            }
+            term AF {
+                from {
+                    forwarding-class assured-forwarding;
+                }
+                then {
+                    count AF;
+                    accept;
+                }
+            }
+            term NC {
+                from {
+                    forwarding-class network-control;
+                }
+                then {
+                    count NC;
+                    accept;
+                }
+            }
+            term DELAY {
+                from {
+                    forwarding-class DELAY;
+                }
+                then {
+                    count DELAY;
+                    accept;
+                }
+            }
+            term default {
+                then {
+                    count ALL;
+                    accept;
+                }
+            }
+        }
+    }
+}
+routing-options {
+    flex-algorithm 128 {
+        color 128;
+        use-transport-class;
+    }
+    route-distinguisher-id 1.1.1.1;
+    resolution {
+        preserve-nexthop-hierarchy;
+    }
+    autonomous-system 100;
+    static {
+        route 5.1.1.0/24 next-hop 100.64.1.0;
+        route 5.2.2.0/24 next-hop 100.64.2.0;
+        route 5.3.3.0/24 next-hop 100.64.3.0;
+        route 10.10.10.10/32 next-hop 192.168.100.1;
+    }
+    rib-groups {
+        lospf-to-anyclass {
+            import-rib [ inet.3 junos-rti-tc-any.inet.3 ];
+            import-policy lospf-to-anyclass;
+        }
+    }
+    transport-class {
+        name tc128 {
+            color 128;
+        }
+        any-class {
+            color 1000;
+        }
+        best-effort {
+            color 0;
+        }
+    }
+    forwarding-table {
+        export [ lb cbf_pol ];
+    }
+}
+protocols {
+    bfd {
+        sbfd {
+            local-discriminator 1;
+            local-discriminator-ip 1.1.1.1;
+        }
+    }
+    bgp {
+        group rr {
+            type internal;
+            local-address 1.1.1.1;
+            family inet {
+                unicast;
+            }
+            family inet-vpn {
+                unicast;
+            }
+            family traffic-engineering {
+                unicast;
+            }
+            export exp-bgp;
+            neighbor 10.10.10.10;
+        }
+    }
+    mpls {
+        lsp-external-controller pccd;
+        interface ge-0/0/0.0;
+        interface ge-0/0/1.0;
+        interface ge-0/0/2.0;
+    }
+    ospf {
+        backup-spf-options {
+            use-post-convergence-lfa;
+            use-source-packet-routing;
+        }
+        traffic-engineering {
+            l3-unicast-topology;
+            advertisement always;
+        }
+        source-packet-routing {
+            prefix-segment exp-anycast-sr;
+            srgb start-label 1000 index-range 1000;
+            flex-algorithm 128;
+        }
+        area 0.0.0.1 {
+            nssa;
+            interface ge-0/0/0.0 {
+                interface-type p2p;
+                delay-measurement {
+                    advertisement {
+                        periodic {
+                            threshold 100;
+                        }
+                    }
+                }
+            }
+            interface ge-0/0/1.0 {
+                interface-type p2p;
+                delay-measurement {
+                    advertisement {
+                        periodic {
+                            threshold 100;
+                        }
+                    }
+                }
+            }
+            interface ge-0/0/2.0 {
+                interface-type p2p;
+                metric 100;
+                delay-metric 1;
+            }
+            interface lo0.0 {
+                passive;
+            }
+        }
+        rib-groups {
+            inet3 lospf-to-anyclass;
+        }
+    }
+}
+</configuration-text>

@@ -1,0 +1,158 @@
+<configuration-set>
+set version 23.4R2.9
+set groups member0 system host-name r8
+set groups member0 system backup-router 10.52.127.254
+set groups member0 interfaces fxp0 unit 0 family inet address 10.52.109.211/19
+set groups global system root-authentication encrypted-password "$1$ZUlES4dp$OUwWo1g7cLoV/aMWpHUnC/"
+set groups global system login class wheel permissions snmp
+set groups global system login user regress uid 928
+set groups global system login user regress class superuser
+set groups global system login user regress shell csh
+set groups global system login user regress authentication encrypted-password "$1$kPU..$w.4FGRAGanJ8U4Yq6sbj7."
+set groups global system login user remote uid 2000
+set groups global system login user remote class super-user
+set groups global system services netconf ssh
+set groups global system services ssh root-login allow
+set groups global system services finger
+set groups global system services ftp
+set groups global system services rlogin
+set groups global system services telnet
+set groups global system services xnm-clear-text
+set groups global system domain-name englab.juniper.net
+set groups global system domain-search englab.juniper.net
+set groups global system domain-search juniper.net
+set groups global system domain-search jnpr.net
+set groups global system time-zone America/Los_Angeles
+set groups global system debugger-on-break
+set groups global system dump-on-panic
+set groups global system authentication-order password
+set groups global system authentication-order radius
+set groups global system name-server 10.49.32.95
+set groups global system name-server 10.49.32.97
+set groups global system radius-server 10.48.144.16 secret "$9$TQ/t1IcSrKAt0IRheK8X7VYgaZDm5zNdiqmTn6"
+set groups global system radius-server 10.48.144.17 secret "$9$GqUqf3nCApOPfQn690ORhSeWL7-boZDylsgoGHk"
+set groups global system syslog host log kernel info
+set groups global system syslog host log any notice
+set groups global system syslog host log pfe info
+set groups global system syslog host log interactive-commands any
+set groups global system syslog file messages kernel info
+set groups global system syslog file messages any notice
+set groups global system syslog file messages authorization info
+set groups global system syslog file messages pfe info
+set groups global system syslog file messages archive world-readable
+set groups global system syslog file security interactive-commands any
+set groups global system syslog file security archive world-readable
+set groups global system processes routing enable
+set groups global system processes ntp enable
+set groups global system processes management enable
+set groups global system processes watchdog enable
+set groups global system processes snmp enable
+set groups global system processes inet-process enable
+set groups global system processes mib-process enable
+set groups global system ntp boot-server 66.129.255.75
+set groups global system ntp server 66.129.255.75
+set groups global system ntp server 172.29.131.60
+set groups global system ntp server 172.29.135.60
+set groups global chassis dump-on-panic
+set groups global snmp location "Systest lab"
+set groups global snmp contact "Jay Lloyd"
+set groups global snmp interface fxp0.0
+set groups global snmp community public authorization read-only
+set groups global snmp community private authorization read-write
+set groups global routing-options static route 172.16.0.0/12 next-hop 10.52.127.254
+set groups global routing-options static route 172.16.0.0/12 retain
+set groups global routing-options static route 172.16.0.0/12 no-readvertise
+set groups global routing-options static route 192.168.0.0/16 next-hop 10.52.127.254
+set groups global routing-options static route 192.168.0.0/16 retain
+set groups global routing-options static route 192.168.0.0/16 no-readvertise
+set groups global routing-options static route 10.0.0.0/8 next-hop 10.52.127.254
+set groups global routing-options static route 10.0.0.0/8 retain
+set groups global routing-options static route 10.0.0.0/8 no-readvertise
+set groups global routing-options static route 66.129.0.0/16 next-hop 10.52.127.254
+set groups global routing-options static route 66.129.0.0/16 retain
+set groups global routing-options static route 66.129.0.0/16 no-readvertise
+set groups flex-delay protocols ospf area &lt;*&gt; interface &lt;ge*&gt; delay-measurement advertisement periodic threshold 100
+set apply-groups global
+set apply-groups member0
+set apply-groups flex-delay
+set system ports console log-out-on-disconnect
+set chassis network-services enhanced-ip
+set services rpm twamp server authentication-mode none
+set services rpm twamp server light
+set interfaces ge-0/0/0 unit 0 family inet address 192.168.58.1/31
+set interfaces ge-0/0/0 unit 0 family iso
+set interfaces ge-0/0/0 unit 0 family mpls
+set interfaces ge-0/0/1 unit 0 family inet address 192.168.68.1/31
+set interfaces ge-0/0/1 unit 0 family iso
+set interfaces ge-0/0/1 unit 0 family mpls
+set interfaces ge-0/0/2 unit 0 family inet address 192.168.78.1/31
+set interfaces ge-0/0/2 unit 0 family iso
+set interfaces ge-0/0/2 unit 0 family mpls
+set interfaces ge-0/0/3 unit 0 family inet address 192.168.100.108/24
+set interfaces ge-0/0/5 flexible-vlan-tagging
+set interfaces ge-0/0/5 encapsulation flexible-ethernet-services
+set interfaces ge-0/0/5 unit 100 vlan-id 100
+set interfaces ge-0/0/5 unit 100 family inet address 100.64.11.1/31
+set interfaces lo0 unit 0 family inet address 8.8.8.8/32
+set interfaces lo0 unit 0 family iso address 49.0001.0008.0008.0008.00
+set policy-options policy-statement exp-anycast-sr term nodesid from route-filter 8.8.8.8/32 exact
+set policy-options policy-statement exp-anycast-sr term nodesid then prefix-segment algorithm 128 index 118
+set policy-options policy-statement exp-anycast-sr term nodesid then prefix-segment algorithm 128 node-segment
+set policy-options policy-statement exp-anycast-sr term nodesid then prefix-segment index 108
+set policy-options policy-statement exp-anycast-sr term nodesid then prefix-segment node-segment
+set policy-options policy-statement exp-anycast-sr term nodesid then accept
+set policy-options policy-statement exp-bgp term stc-555 from protocol static
+set policy-options policy-statement exp-bgp term stc-555 from tag 555
+set policy-options policy-statement exp-bgp term stc-555 then next-hop self
+set policy-options policy-statement exp-bgp term stc-555 then accept
+set policy-options policy-statement exp-bgp term stc-777 from protocol static
+set policy-options policy-statement exp-bgp term stc-777 from tag 777
+set policy-options policy-statement exp-bgp term stc-777 then community add cbf
+set policy-options policy-statement exp-bgp term stc-777 then next-hop self
+set policy-options policy-statement exp-bgp term stc-777 then accept
+set policy-options policy-statement exp-bgp term stc-888 from protocol static
+set policy-options policy-statement exp-bgp term stc-888 from tag 888
+set policy-options policy-statement exp-bgp term stc-888 then community add algo-delay
+set policy-options policy-statement exp-bgp term stc-888 then next-hop self
+set policy-options policy-statement exp-bgp term stc-888 then accept
+set policy-options policy-statement exp-bgp then reject
+set policy-options policy-statement lb then load-balance per-packet
+set policy-options community algo-delay members color:0:128
+set policy-options community cbf members color:0:1000
+set routing-options flex-algorithm 128 use-transport-class
+set routing-options route-distinguisher-id 8.8.8.8
+set routing-options router-id 8.8.8.8
+set routing-options autonomous-system 100
+set routing-options static route 10.10.10.10/32 next-hop 192.168.100.1
+set routing-options static route 31.24.56.0/24 next-hop 100.64.11.0
+set routing-options static route 31.24.56.0/24 tag 555
+set routing-options static route 52.42.212.0/24 next-hop 100.64.11.0
+set routing-options static route 52.42.212.0/24 tag 777
+set routing-options static route 99.86.129.0/24 next-hop 100.64.11.0
+set routing-options static route 99.86.129.0/24 tag 888
+set routing-options transport-class name tc128 color 128
+set routing-options forwarding-table export lb
+set protocols bfd sbfd local-discriminator 8
+set protocols bfd sbfd local-discriminator-ip 8.8.8.8
+set protocols bgp group rr type internal
+set protocols bgp group rr local-address 8.8.8.8
+set protocols bgp group rr family inet unicast
+set protocols bgp group rr family inet-vpn unicast
+set protocols bgp group rr family traffic-engineering unicast
+set protocols bgp group rr export exp-bgp
+set protocols bgp group rr neighbor 10.10.10.10
+set protocols mpls interface ge-0/0/2.0
+set protocols mpls interface ge-0/0/0.0
+set protocols mpls interface ge-0/0/1.0
+set protocols ospf traffic-engineering l3-unicast-topology
+set protocols ospf traffic-engineering advertisement always
+set protocols ospf source-packet-routing prefix-segment exp-anycast-sr
+set protocols ospf source-packet-routing srgb start-label 1000
+set protocols ospf source-packet-routing srgb index-range 1000
+set protocols ospf source-packet-routing flex-algorithm 128
+set protocols ospf area 0.0.0.2 nssa
+set protocols ospf area 0.0.0.2 interface ge-0/0/2.0 interface-type p2p
+set protocols ospf area 0.0.0.2 interface ge-0/0/1.0 interface-type p2p
+set protocols ospf area 0.0.0.2 interface ge-0/0/0.0 interface-type p2p
+set protocols ospf area 0.0.0.2 interface lo0.0 passive
+</configuration-set>
